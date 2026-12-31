@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy New Year 2027 · Gửi em yêu</title>
+  <meta name="description" content="Tấm thiệp năm mới 2027 và kỷ niệm 7 tháng yêu nhau.">
+  <meta property="og:title" content="Happy New Year 2027 · Gửi em yêu">
+  <meta property="og:description" content="Có một lá thư đang chờ em mở.">
+  <meta name="theme-color" content="#45307a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Patrick+Hand&family=Quicksand:wght@400;500;700&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body class="is-locked">
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Màn hình mở thư -->
+  <div id="intro" class="intro">
+    <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Mở thư">
+      <div class="envelope__back"></div>
+      <div class="envelope__letter">
+        <span>Happy New Year</span>
+        <strong data-bind="newYearLabel"></strong>
+      </div>
+      <div class="envelope__front"></div>
+      <div class="envelope__flap"></div>
+      <div class="envelope__seal">&#9829;</div>
+    </div>
+    <h1 class="intro__title" data-bind="intro.title"></h1>
+    <p class="intro__hint" data-bind="intro.hint"></p>
+  </div>
+
+  <button id="music-toggle" class="music-toggle" type="button" hidden aria-label="Bật/tắt nhạc">&#9835;</button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <main id="app">
+    <!-- Năm mới -->
+    <section id="hero" class="hero">
+      <p class="hero__eyebrow">Gửi <span data-bind="herName"></span></p>
+      <h1 class="hero__title">
+        <span class="hero__line">Happy New Year</span>
+        <span class="hero__year" data-bind="newYearLabel"></span>
+      </h1>
+
+      <div id="countdown" class="countdown">
+        <p class="countdown__label">Còn</p>
+        <div class="countdown__grid">
+          <div class="countdown__unit"><span id="cd-days">00</span><small>ngày</small></div>
+          <div class="countdown__unit"><span id="cd-hours">00</span><small>giờ</small></div>
+          <div class="countdown__unit"><span id="cd-minutes">00</span><small>phút</small></div>
+          <div class="countdown__unit"><span id="cd-seconds">00</span><small>giây</small></div>
+        </div>
+        <p class="countdown__label">là chúng mình cùng nhau bước sang năm mới</p>
+      </div>
+      <div id="countdown-final" class="countdown-final" hidden></div>
+
+      <div id="celebrate" class="celebrate" hidden>
+        <p class="celebrate__line">Năm mới đầu tiên của chúng mình</p>
+        <p class="celebrate__badge">&amp; kỷ niệm <span id="celebrate-months"></span> tháng yêu nhau</p>
+      </div>
+
+      <p class="hero__tip">Chạm vào bầu trời để bắn pháo hoa</p>
+      <a href="#together" class="scroll-down" aria-label="Cuộn xuống">&#8964;</a>
+    </section>
+
+    <!-- Bộ đếm thời gian yêu nhau -->
+    <section id="together" class="section" data-reveal>
+      <h2 class="section__title">Chúng mình đã bên nhau</h2>
+      <p class="section__sub">kể từ ngày <span id="start-date-text"></span></p>
+      <p id="c-main" class="counter__main"></p>
+      <p class="counter__caption">tức là đã được</p>
+      <div class="counter__grid">
+        <div class="stat"><span id="c-total-days">0</span><small>ngày</small></div>
+        <div class="stat"><span id="c-hours">00</span><small>giờ</small></div>
+        <div class="stat"><span id="c-minutes">00</span><small>phút</small></div>
+        <div class="stat"><span id="c-seconds">00</span><small>giây</small></div>
+      </div>
+      <p id="anniversary-note" class="anniversary-note"></p>
+    </section>
+
+    <!-- Hành trình -->
+    <section id="journey" class="section">
+      <h2 class="section__title" data-reveal>Hành trình của chúng mình</h2>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <!-- Lá thư -->
+    <section id="letter" class="section">
+      <h2 class="section__title" data-reveal>Lá thư anh viết cho em</h2>
+      <article id="paper" class="paper" data-reveal>
+        <p class="paper__greeting" data-bind="letter.greeting"></p>
+        <div id="letter-body" class="paper__body"></div>
+        <p class="paper__signature" data-bind="signature"></p>
+        <p class="paper__hint">Chạm vào lá thư để đọc nhanh</p>
+      </article>
+    </section>
+
+    <!-- Album -->
+    <section id="moments" class="section">
+      <h2 class="section__title" data-reveal>Những khoảnh khắc</h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <!-- Lời hứa -->
+    <section id="promises" class="section">
+      <h2 class="section__title" data-reveal>Năm <span data-bind="newYearLabel"></span>, anh hứa...</h2>
+      <p class="section__sub" data-reveal>Chạm vào từng tấm thẻ nhé</p>
+      <div id="promise-cards" class="promise-cards"></div>
+    </section>
+
+    <!-- Câu hỏi cuối -->
+    <section id="question" class="section question" data-reveal>
+      <h2 class="section__title" data-bind="question.text"></h2>
+      <div id="question-area" class="question__area">
+        <button id="btn-yes" class="btn btn--yes" type="button" data-bind="question.yes"></button>
+        <button id="btn-no" class="btn btn--no" type="button" data-bind="question.no"></button>
+      </div>
+      <div id="answer" class="answer" hidden>
+        <div class="answer__heart">&#9829;</div>
+        <h3 class="answer__title" data-bind="question.answerTitle"></h3>
+        <p class="answer__text" data-bind="question.answerText"></p>
+      </div>
+    </section>
+
+    <footer class="footer">Made with &#9829; by <span data-bind="signature"></span> · 01.01.2027</footer>
+  </main>
+
+  <!-- Xem ảnh phóng to -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox__btn lightbox__close" type="button" data-action="close" aria-label="Đóng">&times;</button>
+    <button class="lightbox__btn lightbox__prev" type="button" data-action="prev" aria-label="Ảnh trước">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__next" type="button" data-action="next" aria-label="Ảnh sau">&#8250;</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/effects/fireworks.js"></script>
+  <script src="js/effects/hearts.js"></script>
+  <script src="js/sections/intro.js"></script>
+  <script src="js/sections/countdown.js"></script>
+  <script src="js/sections/love-counter.js"></script>
+  <script src="js/sections/journey.js"></script>
+  <script src="js/sections/letter.js"></script>
+  <script src="js/sections/gallery.js"></script>
+  <script src="js/sections/promises.js"></script>
+  <script src="js/sections/question.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
