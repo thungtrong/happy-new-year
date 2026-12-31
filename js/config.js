@@ -118,7 +118,22 @@ window.LOVE_CONFIG = {
     text: "Năm 2027, em có muốn tiếp tục yêu anh không?",
     yes: "Có chứ!",
     no: "Không",
-    noTexts: ["Không", "Chắc chưa?", "Nghĩ lại đi mà", "Em bấm nhầm rồi", "Không được đâu", "Bấm \"Có\" đi em"],
+    noTexts: [
+      "Không",
+      "Chắc chưa?",
+      "Nghĩ lại đi mà",
+      "Em bấm nhầm rồi",
+      "Anh buồn lắm đó",
+      "Bấm \"Có\" đi em",
+      "Anh dỗi đó nha",
+      "Nút này hỏng rồi",
+      "Anh mua trà sữa nè",
+      "Thương anh đi mà",
+      "Đừng làm anh khóc",
+      "Nút Có đẹp hơn kìa",
+      "Em không bấm được đâu",
+      "Anh chờ em nghĩ lại"
+    ],
     answerTitle: "Anh biết mà!",
     answerText: "Cảm ơn em đã đến bên anh. Hẹn em ở tất cả những cái năm mới sau nữa nhé. Anh yêu em nhiều lắm!"
   }
