@@ -359,7 +359,6 @@
     repeating-linear-gradient(180deg, transparent 0 33px, rgba(232, 69, 126, 0.16) 33px 34px),
     #fffdf9;
   box-shadow: var(--shadow-strong);
-  cursor: pointer;
 }
 
 .js .paper.is-visible {
@@ -417,14 +416,18 @@
   opacity: 1;
 }
 
-.paper__hint {
-  margin: 20px 0 0;
-  text-align: center;
+.paper__skip {
+  display: block;
+  margin: 20px auto 0;
+  padding: 6px 16px;
+  border: 1px solid rgba(232, 69, 126, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(85, 57, 94, 0.6);
   font-size: 0.8rem;
-  color: rgba(85, 57, 94, 0.5);
 }
 
-.paper.is-done .paper__hint {
+.paper.is-done .paper__skip {
   visibility: hidden;
 }
 

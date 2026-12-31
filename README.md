@@ -8,7 +8,7 @@ Tấm thiệp năm mới 2027, cũng là quà kỷ niệm 7 tháng yêu nhau (t�
 2. **Happy New Year 2027**: đếm ngược tới giao thừa. Khi về 0 sẽ có 10 giây đếm số lớn, rồi màn pháo hoa kéo dài 30 giây bung lên cùng dòng chữ *"kỷ niệm 7 tháng yêu nhau"*. Chạm vào bầu trời để tự bắn pháo hoa (có pháo hoa hình trái tim, cầu tròn, vòng tròn và liễu vàng rủ xuống).
 3. **Chúng mình đã bên nhau**: "6 tháng 30 ngày", tức là đã được "213 ngày 11 giờ 37 phút 34 giây" (chạy từng giây), kèm số ngày còn lại tới mốc kỷ niệm tháng tiếp theo.
 4. **Hành trình của chúng mình**: các mốc theo từng tháng, mỗi mốc có ảnh và lời kể.
-5. **Lá thư anh viết cho em**: lời chúc hiện ra như đang được gõ tay. Chạm vào lá thư để hiện hết.
+5. **Lá thư anh viết cho em**: lời chúc hiện ra như đang được gõ tay. Bấm nút "Đọc nhanh" để hiện hết.
 6. **Những khoảnh khắc**: album ảnh kiểu polaroid, chạm vào để xem ảnh to (vuốt hoặc dùng phím mũi tên để chuyển ảnh).
 7. **Năm 2027, anh hứa...**: các thẻ lời hứa, chạm vào thì thẻ lật lại.
 8. **Câu hỏi cuối**: *"Em có muốn tiếp tục yêu anh không?"*. Nút "Không" sẽ chạy trốn, còn nút "Có" thì to dần ra.
@@ -106,7 +106,7 @@ Nếu GitHub hỏi mật khẩu khi push, hãy dùng **Personal Access Token** t
 3. Chờ khoảng 1–3 phút (theo dõi ở tab **Actions**). Link của trang sẽ là:
 
 ```
-https://<username>.github.io/happy-new-year/
+https://thungtrong.github.io/happy-new-year/
 ```
 
 ### Bước 4: Cập nhật sau này

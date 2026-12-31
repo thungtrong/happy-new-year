@@ -4,6 +4,7 @@
 
   App.initLetter = function (config) {
     var paper = document.getElementById("paper");
+    var skip = document.getElementById("letter-skip");
     var body = document.getElementById("letter-body");
     var paragraphs = config.letter.paragraphs.map(function () {
       return body.appendChild(App.el("p"));
@@ -41,12 +42,8 @@
       timer = setTimeout(function () { type(index, position + 1); }, delay);
     }
 
-    paper.addEventListener("click", finish);
+    skip.addEventListener("click", finish);
 
-    if (App.reducedMotion) {
-      finish();
-      return;
-    }
     App.onVisible(paper, function () {
       setTimeout(function () { type(0, 0); }, 600);
     }, 0.4);
